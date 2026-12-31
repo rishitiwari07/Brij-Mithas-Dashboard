@@ -1,0 +1,535 @@
+@import "tailwindcss";
+
+/* =============================================================
+   Restaurant Dashboard — SUPER ADMIN DESIGN TOKENS
+   Matches products/super-admin/app/globals.css exactly.
+   ============================================================= */
+@theme inline {
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+
+  /* ---- color ---- */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-surface3: var(--surface-3);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-line2: var(--line-2);
+  --color-divider: var(--divider);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+
+  /* Legacy glass names — clean opaque panels, no blur. */
+  --color-glass: var(--surface);
+  --color-glass2: var(--surface);
+
+  /* Brand — PURPLE is the primary visual identity.
+     coral/brand* are legacy class names kept so existing
+     class names stay untouched. */
+  --color-coral: var(--brand-primary);
+  --color-coraldark: var(--brand-primary-hover);
+  --color-brand: var(--brand-primary);
+  --color-branddark: var(--brand-primary-hover);
+  --color-brandink: var(--brand-primary);
+  --color-brandsoft: var(--brand-primary-soft);
+  --color-brandaccent: var(--brand-bright);
+  --color-branddeep: var(--brand-deep);
+  --color-brandline: var(--brand-border);
+
+  /* Categorical accents (charts, tints) — restrained, purple-led. */
+  --color-purple: #7c3aed;
+  --color-orange: #d97706;
+  --color-green: #16a34a;
+  --color-blue: #2563eb;
+  --color-pink: #c026d3;
+  --color-teal: #0e7490;
+
+  /* Semantic tokens — meaning-driven colour only. */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #e11d48;
+  --color-error: #e11d48;
+  --color-info: #2563eb;
+  --color-special: #7c3aed;
+
+  /* ---- radius ----
+     small 10 · inputs 12 · panels 16 · cards/modal 20 · pill 9999 */
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* ---- elevation (subtle, never neumorphic) ---- */
+  --shadow-card: var(--elev-card);
+  --shadow-elevated: var(--elev-float);
+  --shadow-modal: var(--elev-modal);
+  --shadow-soft: var(--elev-card);
+  --shadow-float: var(--elev-float);
+  --shadow-pop: var(--elev-pop);
+
+  /* ---- spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  /* ------------------------------------------------------------
+     Legacy compatibility names.
+     The module screens were authored against the previous token
+     names (the old red "Brij Mithas" palette). Mapping those names
+     onto the premium tokens above means every existing class keeps
+     working — and instantly renders in the Super Admin language —
+     without a page-by-page rename. Values are never re-declared
+     here; they all point at the single source of truth in :root.
+     ------------------------------------------------------------ */
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-hover);
+  --color-primary-light: var(--brand-bright);
+
+  --color-background: var(--page);
+  --color-foreground: var(--ink);
+  --color-page-bg: var(--page);
+
+  /* Old "surface-hover" was a barely-there grey raise; surface-3 is the
+     premium equivalent used for row/control hover across the app. */
+  --color-surface-hover: var(--surface-3);
+
+  --color-border: var(--line);
+  --color-border-light: var(--divider);
+
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--muted);
+  --color-text-muted: var(--muted-2);
+
+  /* Pastel status surfaces — tinted, never a saturated block. */
+  --color-success-light: color-mix(in srgb, #16a34a 12%, var(--surface));
+  --color-danger-light: color-mix(in srgb, #e11d48 12%, var(--surface));
+  --color-info-light: color-mix(in srgb, #2563eb 12%, var(--surface));
+  --color-warning-light: color-mix(in srgb, #d97706 14%, var(--surface));
+
+  /* The old gold brand accent now resolves to the semantic warning
+     tone — colour is meaning-driven, never decorative. */
+  --color-brand-gold: #d97706;
+  --color-brand-gold-light: color-mix(in srgb, #d97706 16%, var(--surface));
+}
+
+:root {
+  /* ------------------------------------------------------------
+     Premium purple palette — single source of truth.
+     ------------------------------------------------------------ */
+  --brand-primary: #6d28d9;
+  --brand-primary-hover: #5b21b6;
+  --brand-bright: #7c3aed;
+  --brand-primary-soft: #f3e8ff;
+  --brand-primary-soft-2: #faf7ff;
+  --brand-border: #e9d5ff;
+  --brand-accent: #7c3aed;
+  --brand-deep: #3b176d;
+
+  /* Surfaces — no flat harsh white everywhere; subtle premium variation. */
+  --page: #f7f7fb;
+  --surface: #ffffff;
+  --surface-2: #fcfcff;
+  --surface-3: #f8f7fc;
+  --field: #fafafd;
+  --line: #e8e8f0;
+  --line-2: #dcdce8;
+  --divider: #eeeeF4;
+
+  /* Text hierarchy. */
+  --ink: #18181b;
+  --ink-2: #27272a;
+  --muted: #71717a;
+  --muted-2: #a1a1aa;
+
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--muted);
+  --border: var(--line);
+  --background: var(--page);
+  --surface-secondary: var(--surface-3);
+
+  /* ------------------------------------------------------------
+     Motion system — FAST ~140ms · STANDARD ~200ms · EMPHASIS ~280ms
+     ------------------------------------------------------------ */
+  --motion-fast: 140ms;
+  --motion-standard: 200ms;
+  --motion-emphasis: 280ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ------------------------------------------------------------
+     Elevation — extremely subtle premium shadows.
+     1 rail/header · 2 cards · 3 floating · 4 dropdowns · 5 modals
+     ------------------------------------------------------------ */
+  --elev-1: 0 1px 3px rgba(24, 24, 27, 0.05);
+  --elev-2: 0 4px 16px rgba(24, 24, 27, 0.04);
+  --elev-3: 0 8px 24px rgba(24, 24, 27, 0.06);
+  --elev-4: 0 10px 28px rgba(24, 24, 27, 0.08);
+  --elev-5: 0 20px 60px rgba(24, 24, 27, 0.12);
+  --elev-card: var(--elev-2);
+  --elev-float: var(--elev-3);
+  --elev-pop: 0 12px 32px rgba(24, 24, 27, 0.1);
+  --elev-modal: var(--elev-5);
+  --elev-brand: 0 6px 16px -6px rgba(109, 40, 217, 0.45);
+
+  /* Legacy neo-* names kept so existing class names stay untouched.
+     They now resolve to the flat premium scale above — no inset,
+     no pressed fake-3D depth. */
+  --neo-1: var(--elev-1);
+  --neo-2: var(--elev-2);
+  --neo-3: var(--elev-3);
+  --neo-4: var(--elev-4);
+  --neo-5: var(--elev-5);
+  --neo-inset: 0 0 #0000;
+  --neo-inset-strong: 0 0 #0000;
+  --neo-icon: 0 1px 2px rgba(24, 24, 27, 0.06);
+}
+
+/* Dark theme — the header switcher is retained. */
+[data-theme="dark"] {
+  --brand-primary: #8b5cf6;
+  --brand-primary-hover: #a78bfa;
+  --brand-primary-soft: #241a3b;
+  --brand-border: #3b3059;
+
+  --page: #100c1c;
+  --ink: #f2eef9;
+  --ink-2: #e6e1f0;
+  --muted: #a79dbd;
+  --muted-2: #8e86a0;
+  --surface: #17122a;
+  --surface-2: #1d1733;
+  --surface-3: #201936;
+  --field: #1b1530;
+  --line: #2e2547;
+  --line-2: #3b3059;
+  --divider: #2a2242;
+
+  --elev-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --elev-2: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --elev-3: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --elev-4: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --elev-5: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+[data-density="compact"] {
+  --spacing: 0.2rem;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Flat premium page background — very subtle lavender, no gradients. */
+  background-color: var(--page);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 40%, transparent) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 65%, transparent);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Clean, opaque panels — thin border, no frosted glass, no gradients. */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.glass-strong {
+  background: var(--surface);
+  border: 1px solid(var(--line));
+}
+
+/* -------------------------------------------------------------
+   Elevation utilities. Each level only sets the depth variable;
+   the shared rule below emits the box-shadow once, composing
+   Tailwind's ring variables so keyboard focus rings keep working.
+   Depth is CSS box-shadow only — subtle, border-led, never
+   neumorphic (no inset press, no fake 3D).
+   ------------------------------------------------------------- */
+.neo-1 { --neo-elev: var(--neo-1); }
+.neo-2 { --neo-elev: var(--neo-2); }
+.neo-3 { --neo-elev: var(--neo-3); }
+.neo-4 { --neo-elev: var(--neo-4); }
+.neo-5 { --neo-elev: var(--neo-5); }
+.neo-icon { --neo-elev: var(--neo-icon); }
+.neo-inset { --neo-elev: var(--neo-inset); }
+.neo-inset-strong { --neo-elev: var(--neo-inset-strong); }
+
+.neo-1,
+.neo-2,
+.neo-3,
+.neo-4,
+.neo-5,
+.neo-icon,
+.neo-inset,
+.neo-inset-strong,
+.neo-field,
+.neo-control,
+.neo-card {
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000),
+    var(--neo-elev, 0 0 #0000);
+}
+
+/* Field: flat premium surface, purple focus ring comes from the
+   utility classes — no recessed inset. */
+.neo-field {
+  --neo-elev: var(--neo-inset);
+  transition: border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+/* Control: lifts a hair on hover, no pressed-in effect. */
+.neo-control {
+  --neo-elev: var(--neo-1);
+  transition: box-shadow var(--motion-standard) var(--ease-out-expo),
+    background-color var(--motion-fast) ease, border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+.neo-control:hover {
+  --neo-elev: var(--neo-2);
+}
+.neo-control:active,
+.neo-control:active:hover {
+  --neo-elev: var(--neo-1);
+}
+.neo-control.neo-active,
+.neo-control.neo-active:hover,
+.neo-control.neo-active:active {
+  --neo-elev: none;
+}
+
+/* Card: whisper-soft raise, no lift-on-hover, no transform. */
+.neo-card {
+  --neo-elev: var(--neo-2);
+  transition: box-shadow var(--motion-standard) var(--ease-out-expo);
+}
+
+.tone-green,
+.tone-red,
+.tone-orange,
+.tone-blue,
+.tone-purple,
+.tone-gray,
+.tint-brand,
+.tint-red,
+.tint-purple,
+.tint-orange,
+.tint-green,
+.tint-blue,
+.tint-pink,
+.tint-teal {
+  border-radius: 999px;
+}
+
+/* Semantic tints — green stays success-only, never brand. */
+.tone-green { background: color-mix(in srgb, #16a34a 14%, var(--surface)); color: color-mix(in srgb, #16a34a 88%, var(--ink)); }
+.tone-red { background: color-mix(in srgb, #e11d48 13%, var(--surface)); color: color-mix(in srgb, #e11d48 88%, var(--ink)); }
+.tone-orange { background: color-mix(in srgb, #d97706 15%, var(--surface)); color: color-mix(in srgb, #d97706 88%, var(--ink)); }
+.tone-blue { background: color-mix(in srgb, #2563eb 13%, var(--surface)); color: color-mix(in srgb, #2563eb 88%, var(--ink)); }
+.tone-purple { background: color-mix(in srgb, #7c3aed 14%, var(--surface)); color: color-mix(in srgb, #7c3aed 88%, var(--ink)); }
+.tone-gray { background: color-mix(in srgb, #a1a1aa 16%, var(--surface)); color: color-mix(in srgb, #52525b 88%, var(--ink)); }
+
+/* Icon-chip tints — small rounded tiles (12px). Square icon tiles
+   (h-* plus w-*) flip to true circles further down, matching the
+   reference's circular stat/action icon treatment. */
+.tint-brand { background: color-mix(in srgb, var(--brand-primary) 11%, var(--surface)); color: color-mix(in srgb, var(--brand-primary) 92%, var(--ink)); border-radius: 12px; }
+.tint-red { background: color-mix(in srgb, #e11d48 11%, var(--surface)); color: color-mix(in srgb, #e11d48 92%, var(--ink)); border-radius: 12px; }
+.tint-purple { background: color-mix(in srgb, #7c3aed 12%, var(--surface)); color: color-mix(in srgb, #7c3aed 92%, var(--ink)); border-radius: 12px; }
+.tint-orange { background: color-mix(in srgb, #d97706 13%, var(--surface)); color: color-mix(in srgb, #d97706 92%, var(--ink)); border-radius: 12px; }
+.tint-green { background: color-mix(in srgb, #16a34a 12%, var(--surface)); color: color-mix(in srgb, #16a34a 92%, var(--ink)); border-radius: 12px; }
+.tint-blue { background: color-mix(in srgb, #2563eb 12%, var(--surface)); color: color-mix(in srgb, #2563eb 92%, var(--ink)); border-radius: 12px; }
+.tint-pink { background: color-mix(in srgb, #c026d3 12%, var(--surface)); color: color-mix(in srgb, #c026d3 92%, var(--ink)); border-radius: 12px; }
+.tint-cyan { background: color-mix(in srgb, #0e7490 12%, var(--surface)); color: color-mix(in srgb, #0e7490 92%, var(--ink)); border-radius: 12px; }
+.tint-amber { background: color-mix(in srgb, #d97706 13%, var(--surface)); color: color-mix(in srgb, #d97706 92%, var(--ink)); border-radius: 12px; }
+.tint-teal { background: color-mix(in srgb, #0e7490 13%, var(--surface)); color: color-mix(in srgb, #0e7490 92%, var(--ink)); border-radius: 12px; }
+
+/* Square icon tiles (defined with both a height and a width) become
+   true circles — the reference's stat / action / activity icon
+   treatment. Wide tinted banners keep the 12px tile radius. */
+.tint-brand:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-red:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-purple:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-orange:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-green:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-blue:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-pink:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-cyan:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-amber:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14),
+.tint-teal:where(.h-8,.h-9,.h-10,.h-11,.h-12,.h-14):where(.w-8,.w-9,.w-10,.w-11,.w-12,.w-14) {
+  border-radius: 999px;
+}
+
+/* -------------------------------------------------------------
+   Notification surfaces — alerts, inline status banners and toasts.
+   A notification is sized by its own content, never stretched to the
+   page/container width: a short message stays compact, a long one wraps
+   at a readable cap, and nothing can push the page horizontally on small
+   screens (100% resolves against the already-padded container).
+   Colours, borders, radius, icons and typography stay with each notice's
+   own utilities — this rule only decides how wide the surface is.
+   ------------------------------------------------------------- */
+.notice {
+  width: fit-content;
+  max-width: min(100%, var(--notice-max, 40rem));
+  overflow-wrap: break-word;
+}
+
+/* Lightweight, gradient-free loader — a soft opacity pulse on a faint tint. */
+.skeleton {
+  background: var(--surface-3);
+  border-radius: 8px;
+  animation: skeletonPulse 1.6s ease-in-out infinite;
+}
+@keyframes skeletonPulse {
+  50% { opacity: 0.55; }
+}
+[data-theme="dark"] .skeleton {
+  background: #251d3d;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.97) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes slideRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.96); }
+}
+
+/* Legacy animation/scroll helper names, re-pointed at the shared motion
+   system so the older module markup animates with the same timing and
+   easing as everything else (no second animation language). */
+.animate-in { animation: popIn var(--motion-standard) var(--ease-out-expo) both; }
+.animate-slide-in { animation: fadeUp var(--motion-standard) var(--ease-out-expo) both; }
+.scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Page transitions stay inside the STANDARD window so navigation never
+   feels like it is waiting on the animation. */
+.anim-page { animation: fadeUp var(--motion-standard) var(--ease-out-expo) both; }
+.anim-pop { animation: popIn var(--motion-standard) var(--ease-out-expo) both; }
+.anim-slide { animation: slideRight var(--motion-emphasis) var(--ease-out-expo) both; }
+.anim-fade { animation: fadeIn var(--motion-fast) ease both; }
+.anim-pulse { animation: pulseSoft 1.6s ease-in-out infinite; }
+
+/* System-launch preloader (components/ui/Preloader.tsx) — isolated. */
+@keyframes preloaderBar {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(340%); }
+}
+.preloader-bar { animation: preloaderBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .preloader-bar { animation: none; }
+}
+
+.stagger > * { animation: fadeUp var(--motion-standard) var(--ease-out-expo) both; }
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.05s; }
+.stagger > *:nth-child(3) { animation-delay: 0.08s; }
+.stagger > *:nth-child(4) { animation-delay: 0.11s; }
+.stagger > *:nth-child(5) { animation-delay: 0.14s; }
+.stagger > *:nth-child(6) { animation-delay: 0.17s; }
+.stagger > *:nth-child(7) { animation-delay: 0.2s; }
+.stagger > *:nth-child(8) { animation-delay: 0.23s; }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-primary) 25%, transparent);
+}
+
+/* The logo is dark ink; invert it so it stays legible on the dark theme. */
+[data-theme="dark"] .brand-logo-img {
+  filter: brightness(0) invert(1);
+}
+
+.brand-logo-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+[data-theme="dark"] .brand-logo-chip {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* -- Premium skeleton shimmer (loading design system) --------------- */
+.sk-shimmer { position: relative; overflow: hidden; }
+.sk-shimmer::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.55) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: sk-sweep 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+[data-theme="dark"] .sk-shimmer::after {
+  background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,0.10) 50%, transparent 80%);
+}
+@keyframes sk-sweep { to { transform: translateX(100%); } }
+@keyframes sk-topbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+@keyframes sk-dot { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-1px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sk-shimmer::after, .sk-topbar-indet, .sk-dot { animation: none !important; }
+  .sk-shimmer::after { display: none; }
+}
